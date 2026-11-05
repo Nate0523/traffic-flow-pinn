@@ -2,6 +2,7 @@
 *.npz
 *.png
 *.msgpack
+prepare_environment.sh
 
 # (GitHub's Python .gitignore template)
 
