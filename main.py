@@ -1,38 +1,3 @@
-###########################################################################################################################################
-##### LWR model simulation using PINNs with DeepXDE and JAX                                                                               #
-#####    By Nathan Hobbs, Oct-Nov 2026                                                                                                    #
-#####    For my Semester Project - MA 326 - Taught by Prof. Ryan Murray at North Carolina State University                                #
-#                                                                                                                                         #
-# In reality, you wouldn't use PINNs for this type of simulation, but it's a good exercise and connects to what I'm learning in MA 450.   #
-#                                                                                                                                         #
-# I originally wrote this to work for the PyTorch backend, but got it working with JAX as it's many magnitudes faster.                    #
-#  - Porting the code to work with JAX as the backend turned out to be such a pain as L-BFGS is not supported by DeepXDE with JAX.        #
-#  - I had to manually implement it myself using Optax and JAX, which was quite a challenge but really worth it.                          #
-#                                                                                                                                         #
-# Uses the LWR model with Greenshield's flux and a diffusion term to model traffic flow on a road.                                        #
-# Then, we compare the PINN solution with a reference solution obtained from a high-resolution numerical simulation.                      #
-# We also demonstrate the animation of car trajectories on the road for fun                                                               #
-#                                                                                                                                         #
-# I learned soooo much throughout this project.                                                                                           #
-#  - The LWR model and traffic flow simulation                                                                                            #
-#  - How FNNs work and how neural networks connect to course concepts                                                                     #
-#  - How to use DeepXDE and Matplotlib                                                                                                    #
-#     - Matplotlib wasn't really that different than how MATLAB handles plotting, though animation was a learning curve                   #
-#     - How to implement custom optimizers with JAX and Optax                                                                             #
-#        - Performance boosting techniques with JAX, such as JIT compilation                                                              #
-#  - WSL and VS Code integration                                                                                                          #
-#  - Improved my debugging skills                                                                                                         #  
-#                                                                                                                                         #
-# I kinda just had a little too much fun and probably did more than I needed to, but it was a great learning experience overall.          #
-#                                                                                                                                         #
-# Credits:                                                                                                                                #
-#  - The code that sets up the PDE and initializes the model is heavily inspired by DeepXDE's example for a Burgers' equation             #
-#     - https://deepxde.readthedocs.io/en/stable/demos/pinn_forward/burgers.html                                                          #
-#  - I'm not a big fan of generative AI, but I had OpenAI GPT-6 Luna assist me in writing the car visualization.                          #
-#     - GPT-6 Luna also referred me to using JAX and Optax for L-BFGS optimization but I figured out the code itself mostly on my own     #
-#     - I don't really find it fun to rely on generative AI for coding so I kept it to a minimum                                          #
-###########################################################################################################################################
-
 import os
 
 os.environ.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.30") # XLA spits out a bunch of errors because it can't get enough memory.
